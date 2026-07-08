@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GlicoBusca
 
-## Getting Started
+Buscador/comparador comercial para sensores de glicose, tiras, lancetas, glicosimetros, agulhas para caneta de insulina e acessorios relacionados.
 
-First, run the development server:
+O projeto nao e um app medico: nao diagnostica, nao recomenda tratamento, nao sugere dose, nao interpreta glicemia e nao substitui orientacao profissional.
+
+## Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Prisma 7
+- Adapters preparados para Shopee, Amazon, Mercado Livre, ofertas manuais e Google Places
+
+## Como rodar
+
+```bash
+npm install
+npm run build
+npm run start -- -p 3001
+```
+
+Para desenvolvimento:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Se o macOS mostrar limite de arquivos abertos no watcher, use o modo de producao local acima.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Variaveis
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Copie `.env.example` para `.env` quando for configurar chaves reais.
 
-## Learn More
+`DATABASE_URL` pode ficar vazio para a primeira navegacao mockada. Para Prisma local, use:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+DATABASE_URL="file:./dev.db"
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Prisma
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run prisma:generate
+npm run prisma:push
+npm run seed
+```
 
-## Deploy on Vercel
+## Rotas principais
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `/` home com campo unico de busca
+- `/buscar?q=...` resultados interpretados
+- `/produto/[slug]` pagina neutra do produto
+- `/levar-anuncio` tela para levar oferta ate uma farmacia
+- `/admin` painel basico protegido por `ADMIN_PASSWORD`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## APIs
+
+- `GET /api/search?q=...&lat=...&lng=...`
+- `GET /api/marketplaces/shopee/search?q=...`
+- `GET /api/marketplaces/amazon/search?q=...`
+- `GET /api/marketplaces/mercadolivre/search?q=...`
+- `GET /api/pharmacies/nearby?lat=...&lng=...&q=...`
+- `POST /api/affiliate/convert`
+- `POST /api/click`
+
+## Regras de produto
+
+- Sem scraping agressivo
+- Sem coleta de dados medicos sensiveis
+- Sem pedido de glicemia, diagnostico, laudo ou CPF
+- Sem prometer tratamento
+- Sem afirmar estoque em farmacia fisica
+- Links afiliados sempre identificados
